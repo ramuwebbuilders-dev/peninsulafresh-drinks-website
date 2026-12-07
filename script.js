@@ -1,5 +1,5 @@
 /* Peninsula Fresh - site scripts. Set your real contact details here. */
-var CONFIG = { email: 'info@peninsulafresh.lk', whatsapp: '' /* e.g. '94771234567' */ };
+var CONFIG = { email: 'info@peninsulafresh.lk', whatsapp: '94769988123' /* same number as the floating WhatsApp button */ };
 document.addEventListener('DOMContentLoaded', function () {
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   // mobile menu
