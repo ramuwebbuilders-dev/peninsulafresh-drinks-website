@@ -1,0 +1,26 @@
+# Peninsula Fresh - security rules (Apache)
+
+# No folder listings (e.g. /images/)
+Options -Indexes
+
+# Hide the git repository, dotfiles and project notes from visitors
+<IfModule mod_alias.c>
+  RedirectMatch 404 "(?i)/\.(?!well-known/)"
+  RedirectMatch 404 "(?i)/README\.md$"
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Only this site's own files may run; Google Fonts is the single outside source
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+  # Stop other sites from framing this one (clickjacking)
+  Header always set X-Frame-Options "DENY"
+  # Browser must not guess file types
+  Header always set X-Content-Type-Options "nosniff"
+  # Do not leak full page URLs to other sites
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  # The site uses no camera, microphone, location or payment features
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  # Once on HTTPS, stay on HTTPS
+  Header always set Strict-Transport-Security "max-age=15552000" "expr=%{HTTPS} == 'on'"
+  Header always unset X-Powered-By
+</IfModule>

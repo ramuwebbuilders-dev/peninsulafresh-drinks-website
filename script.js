@@ -58,7 +58,7 @@ document.addEventListener('DOMContentLoaded', function () {
       window.location.href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent('Quote request - ' + $('#product', q).value) + '&body=' + encodeURIComponent(build());
       msg.textContent = 'Opening your email app with the request pre-filled. Just press send.'; msg.className = 'msg ok show';
     });
-    if (wa) wa.addEventListener('click', function () { if (check()) window.open('https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(build()), '_blank'); });
+    if (wa) wa.addEventListener('click', function () { if (check()) window.open('https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(build()), '_blank', 'noopener,noreferrer'); });
   }
   $$('.yr').forEach(function (e) { e.textContent = new Date().getFullYear(); });
 });
